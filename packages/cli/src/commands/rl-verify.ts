@@ -59,7 +59,7 @@ Example:
     ? { ...pack, ...(pack.manifest as Record<string, unknown>) }
     : pack;
 
-  const result = verifyProofpack(proofpackData as Parameters<typeof verifyProofpack>[0]);
+  const result = verifyProofpack(proofpackData as unknown as Parameters<typeof verifyProofpack>[0]);
   const verbose = args.includes('--verbose');
 
   if (opts.json) {
