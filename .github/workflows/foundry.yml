@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: system deps (engine build)
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev libzstd-dev
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v7
         with:
@@ -19,6 +21,8 @@ jobs:
           cache: 'pnpm'
       - name: install deps
         run: pnpm install --frozen-lockfile
+      - name: build C++ CLI
+        run: pnpm run build:cpp
       - name: verify foundry core
         run: pnpm run verify:foundry
       - name: verify foundry metamorphic
