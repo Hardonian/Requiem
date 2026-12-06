@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { ReviewAdapter, ReviewArtifact, ReviewFinding } from '../../../review/types.js';
+import type { ReviewAdapter, ReviewArtifact, ReviewFinding } from '../../review/types.js';
 
 export abstract class BaseReviewAdapter implements ReviewAdapter {
   abstract name: string;
