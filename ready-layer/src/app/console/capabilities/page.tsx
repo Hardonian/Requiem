@@ -53,7 +53,14 @@ export default function ConsoleCapabilitiesPage() {
   }, []);
 
   useEffect(() => {
-    fetchCapabilities();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await fetchCapabilities();
+    })();
+    return () => {
+      active = false;
+    };
   }, [fetchCapabilities]);
 
   const handleRevoke = useCallback(async (item: CapabilityItem) => {

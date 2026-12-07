@@ -95,7 +95,14 @@ export default function ConsolePlansPage() {
   }, []);
 
   useEffect(() => {
-    void fetchPlans();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await fetchPlans();
+    })();
+    return () => {
+      active = false;
+    };
   }, [fetchPlans]);
 
   const selectedPlan = useMemo(
