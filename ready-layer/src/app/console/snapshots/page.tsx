@@ -101,7 +101,14 @@ export default function ConsoleSnapshotsPage() {
   }, []);
 
   useEffect(() => {
-    void fetchSnapshots();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await fetchSnapshots();
+    })();
+    return () => {
+      active = false;
+    };
   }, [fetchSnapshots]);
 
   const handleCreate = useCallback(async () => {

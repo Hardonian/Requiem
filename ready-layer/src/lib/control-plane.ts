@@ -164,7 +164,7 @@ export function computeReviewFixReadiness(config: ConfigurationHierarchy): Readi
     nextActions.push('Require approval workflow for patch apply or grant capability.');
   }
 
-  let status: ReadinessResult['status'] = 'Blocked';
+  let status: ReadinessResult['status'];
   if (reviewReady && fixerReady) {
     status = inheritedFrom ? 'Inherited' : 'Ready';
   } else if (reviewReady && !fixerReady) {

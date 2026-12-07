@@ -94,7 +94,14 @@ export default function ConsoleLogsPage() {
   );
 
   useEffect(() => {
-    fetchLogs();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await fetchLogs();
+    })();
+    return () => {
+      active = false;
+    };
   }, [fetchLogs]);
 
   const filteredLogs = logs.filter(

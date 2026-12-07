@@ -79,7 +79,14 @@ export default function ConsoleFinOpsPage() {
   }, []);
 
   useEffect(() => {
-    fetchBudgets();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await fetchBudgets();
+    })();
+    return () => {
+      active = false;
+    };
   }, [fetchBudgets]);
 
   const handleResetWindow = useCallback(async () => {

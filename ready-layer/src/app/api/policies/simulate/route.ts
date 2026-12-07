@@ -58,7 +58,7 @@ export async function POST(request: NextRequest): Promise<Response> {
       // Simulate evaluation
       const evaluatedRules = rules.map(rule => {
         const fieldValue = String(body.context[rule.condition.field] ?? '');
-        let matched = false;
+        let matched: boolean;
 
         switch (rule.condition.operator) {
           case 'eq': matched = fieldValue === rule.condition.value; break;

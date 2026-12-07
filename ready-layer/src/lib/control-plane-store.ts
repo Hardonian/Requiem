@@ -238,7 +238,7 @@ function acquireFilesystemTenantLock(tenantId: string): FilesystemTenantLock {
       }
 
       const metadata = readLockMetadata(lockPath);
-      let stale = false;
+      let stale: boolean;
       try {
         const stats = fs.statSync(lockPath);
         stale = Date.now() - stats.mtimeMs > LOCK_STALE_MS;

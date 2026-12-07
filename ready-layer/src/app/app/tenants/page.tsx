@@ -40,7 +40,14 @@ export default function TenantsPage() {
   }
 
   useEffect(() => {
-    void loadTenant();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await loadTenant();
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const failure = error ? classifyApiFailure({ status: error.status, code: error.code, message: error.message }) : null;
