@@ -11,6 +11,7 @@
 
 import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -60,7 +61,7 @@ interface SkillRegressionCaseFile {
 
 // ─── Paths ────────────────────────────────────────────────────────────────────
 
-const CASES_DIR  = join(__dirname, '../../../../../..', 'eval/cases');
+const CASES_DIR = fileURLToPath(new URL('../../../../../eval/cases', import.meta.url));
 const BUILTIN_CASES_PATH     = join(CASES_DIR, 'ai_builtin_cases.json');
 const SKILL_REGRESSION_PATH  = join(CASES_DIR, 'skill_regression_cases.json');
 

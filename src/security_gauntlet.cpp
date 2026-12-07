@@ -333,7 +333,10 @@ int security_main(int argc, char **argv) {
     requiem::ExecutionRequest req;
     req.request_id     = "sec-d5";
     req.workspace_root = ws.string();
-    req.command        = std::string("/bin/sh\x00evil", 13);
+    // Split the literal so the hex escape cannot consume the 'e' in evil,
+    // and derive the byte length instead of reading beyond the literal.
+    constexpr char injected_command[] = "/bin/sh\0" "evil";
+    req.command = std::string(injected_command, sizeof(injected_command) - 1);
     req.argv           = {"-c", "echo x"};
     req.timeout_ms     = 500;
 

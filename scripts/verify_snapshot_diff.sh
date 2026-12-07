@@ -109,19 +109,15 @@ fi
 # ---------------------------------------------------------------------------
 # Diff current snapshot against base branch snapshot
 # ---------------------------------------------------------------------------
-VIOLATIONS=0
-python3 - <<PYEOF
-import json, sys
-
-base = json.loads("""${BASE_SNAPSHOT_JSON}""".replace('\\\\', '\\\\').replace('"', '\\"') if False else open('/dev/stdin').read())
-PYEOF
-# Use a temp file to avoid shell escaping issues with the JSON
-echo "$BASE_SNAPSHOT_JSON" > /tmp/_requiem_base_snapshot.json
+# Use a unique temporary file and always clean it up, including on failure.
+BASE_SNAPSHOT_FILE=$(mktemp "${TMPDIR:-/tmp}/requiem-base-snapshot.XXXXXX")
+trap 'rm -f "$BASE_SNAPSHOT_FILE"' EXIT
+printf '%s\n' "$BASE_SNAPSHOT_JSON" > "$BASE_SNAPSHOT_FILE"
 
 python3 - <<PYEOF
 import json, sys, os
 
-with open('/tmp/_requiem_base_snapshot.json') as f:
+with open('${BASE_SNAPSHOT_FILE}') as f:
     base = json.load(f)
 
 with open('${SNAPSHOT_FILE}') as f:
@@ -190,7 +186,7 @@ else:
 PYEOF
 
 STATUS=$?
-rm -f /tmp/_requiem_base_snapshot.json
+rm -f "$BASE_SNAPSHOT_FILE"
 
 echo ""
 if [ "$STATUS" -eq 0 ]; then

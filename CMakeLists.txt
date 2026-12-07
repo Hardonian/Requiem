@@ -104,6 +104,8 @@ endif()
 
 # Add vendored BLAKE3
 add_subdirectory(third_party/blake3)
+# The static BLAKE3 objects are also linked into the C ABI shared library.
+set_property(TARGET blake3_vendor PROPERTY POSITION_INDEPENDENT_CODE ON)
 
 # ---------------------------------------------------------------------------
 # Core requiem library
@@ -256,6 +258,9 @@ endif()
 # ---------------------------------------------------------------------------
 if(REQUIEM_BUILD_C_API)
   add_library(requiem_c SHARED src/c_api.cpp)
+  # MSVC emits an import library only when the DLL exports symbols.
+  # Keep the C API enabled and link-tested on Windows as on other platforms.
+  set_target_properties(requiem_c PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
   target_link_libraries(requiem_c PRIVATE requiem)
   target_include_directories(requiem_c PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
   if(CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")

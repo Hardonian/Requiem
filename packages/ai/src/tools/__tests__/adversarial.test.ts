@@ -326,9 +326,10 @@ describe('Budget: economic guardrails', () => {
   it('budget resets after window expiry', async () => {
     const { AtomicBudgetChecker } = await import('../../policy/budgets.js');
 
+    let now = 1_704_067_200_000;
     const checker = new AtomicBudgetChecker({
-      '*': { maxCostCents: 50, windowSeconds: 0 }, // 0-second window = always expired
-    });
+      '*': { maxCostCents: 50, windowSeconds: 1 },
+    }, { now: () => now });
 
     const tenantId = 'reset-test-tenant';
 
@@ -336,7 +337,11 @@ describe('Budget: economic guardrails', () => {
     const r1 = await checker.check(tenantId, 30);
     assert.ok(r1.allowed);
 
-    // Second call — window should have expired (0 seconds), budget reset
+    assert.equal((await checker.check(tenantId, 30)).allowed, false,
+      'Budget must still deny before the window expires');
+
+    // Advance the injected clock past the window; do not rely on wall time.
+    now += 1001;
     const r2 = await checker.check(tenantId, 30);
     assert.ok(r2.allowed, 'Budget should reset after window expiry');
   });

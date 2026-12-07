@@ -10,6 +10,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -17,7 +18,7 @@ import { join } from 'node:path';
 const require = createRequire(import.meta.url);
 
 // Root of the repository (5 levels up from packages/ai/src/policy/__tests__)
-const ROOT = join(new URL('.', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'), '..', '..', '..', '..', '..', '..', '..');
+const ROOT = fileURLToPath(new URL('../../../../../', import.meta.url));
 
 function rootPath(...parts: string[]): string {
   return join(ROOT, ...parts);

@@ -9,7 +9,7 @@
     "ctx": {
       "tenant": {
         "tenantId": "golden-tenant-001",
-        "role": "MEMBER",
+        "role": "member",
         "derivedAt": "2024-01-01T00:00:00.000Z"
       },
       "environment": "production",
@@ -20,7 +20,7 @@
       "description": "List directory contents",
       "tenantScoped": true,
       "sideEffect": false,
-      "requiredCapabilities": ["fs:read"],
+      "requiredCapabilities": ["tools:read"],
       "costHint": { "costCents": 0 }
     },
     "rawInput": { "path": "/tmp" }
@@ -35,7 +35,7 @@
     "ctx": {
       "tenant": {
         "tenantId": "golden-tenant-002",
-        "role": "VIEWER",
+        "role": "viewer",
         "derivedAt": "2024-01-01T00:00:00.000Z"
       },
       "environment": "production",
@@ -46,7 +46,7 @@
       "description": "Write a file",
       "tenantScoped": true,
       "sideEffect": true,
-      "requiredCapabilities": ["fs:write"],
+      "requiredCapabilities": ["tools:write"],
       "costHint": { "costCents": 0 }
     },
     "rawInput": { "path": "/tmp/out.txt", "content": "hello" }
