@@ -12,6 +12,7 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -25,8 +26,8 @@ import type { ToolDefinition } from '../../tools/types.js';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/** Workspace root — three levels up from packages/ai/src/policy/__tests__/ */
-const WORKSPACE_ROOT = resolve(new URL(import.meta.url).pathname, '../../../../../../../');
+/** Workspace root — five levels up from packages/ai/src/policy/__tests__/ */
+const WORKSPACE_ROOT = fileURLToPath(new URL('../../../../../', import.meta.url));
 
 function loadGolden(filename: string): unknown {
   const p = resolve(WORKSPACE_ROOT, 'testdata', 'golden', filename);

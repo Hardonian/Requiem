@@ -9,7 +9,7 @@ if pkg-config --exists libzstd 2>/dev/null; then
 else
   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DREQUIEM_WITH_ZSTD=OFF
 fi
-cmake --build build -j
-ctest --test-dir build --output-on-failure
+cmake --build build --config Release -j
+ctest --test-dir build -C Release --output-on-failure
 
 echo "=== verify: PASSED ==="

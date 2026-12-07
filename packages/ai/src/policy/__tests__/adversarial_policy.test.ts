@@ -10,8 +10,8 @@
 
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { evaluatePolicy } from '../gate.js';
 import type { PolicyDecision } from '../gate.js';
 import { TenantRole } from '../../types/index.js';
@@ -21,7 +21,7 @@ import { Capabilities } from '../capabilities.js';
 
 // ─── Load case file dynamically ───────────────────────────────────────────────
 
-const CASES_PATH = join(__dirname, '../../../../../..', 'eval/policy_adversarial_cases.json');
+const CASES_PATH = fileURLToPath(new URL('../../../../../eval/policy_adversarial_cases.json', import.meta.url));
 
 interface AdversarialCase {
   id: string;
