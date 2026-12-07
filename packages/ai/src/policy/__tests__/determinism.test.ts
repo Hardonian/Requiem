@@ -17,6 +17,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { evaluatePolicy } from '../gate.js';
+import { Capabilities } from '../capabilities.js';
 import { evaluateGuardrails } from '../guardrails.js';
 import { DefaultBudgetChecker } from '../budgets.js';
 import type { Clock } from '../budgets.js';
@@ -66,7 +67,7 @@ function makeReadTool(): ToolDefinition {
     tenantScoped: true,
     sideEffect: false,
     idempotent: true,
-    requiredCapabilities: ['fs:read'],
+    requiredCapabilities: [Capabilities.TOOLS_READ],
     costHint: { costCents: 0 },
   };
 }
@@ -83,7 +84,7 @@ function makeWriteTool(): ToolDefinition {
     tenantScoped: true,
     sideEffect: true,
     idempotent: false,
-    requiredCapabilities: ['fs:write'],
+    requiredCapabilities: [Capabilities.TOOLS_WRITE],
     costHint: { costCents: 1 },
   };
 }
@@ -91,6 +92,12 @@ function makeWriteTool(): ToolDefinition {
 // ─── Test Suite ───────────────────────────────────────────────────────────────
 
 describe('AI Policy Determinism', () => {
+  it('unknown filesystem capability aliases remain denied', () => {
+    const tool = { ...makeReadTool(), requiredCapabilities: ['fs:read'] };
+    assert.equal(evaluatePolicy(makeMemberCtx(), tool, {}).allowed, false);
+    assert.equal(evaluateGuardrails(makeMemberCtx(), tool).effect, 'deny');
+  });
+
   // ── 2.3.1: Policy gate idempotency ────────────────────────────────────────
 
   it('evaluatePolicy produces identical decisions for identical inputs (10×)', () => {
