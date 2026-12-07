@@ -547,8 +547,8 @@ model RunArtifact {
   createdAt         DateTime    @default(now()) @map("created_at")
 
   // Relations
-  generatorRun      GeneratorRun? @relation(fields: [runId], references: [runId], onDelete: Cascade)
-  evalRun           EvalRun?      @relation(fields: [runId], references: [runId], onDelete: Cascade)
+  generatorRun      GeneratorRun? @relation(fields: [runId], references: [runId], onDelete: Cascade, map: "generator_run_run_id_fkey")
+  evalRun           EvalRun?      @relation(fields: [runId], references: [runId], onDelete: Cascade, map: "eval_run_run_id_fkey")
 
   @@unique([tenantId, runId, artifactName])
   @@index([tenantId])

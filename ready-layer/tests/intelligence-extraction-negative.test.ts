@@ -21,22 +21,22 @@ describe('intelligence extraction malformed fixture behavior', () => {
     const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'intelligence-extract-bad-'));
     copyFixtureTree(workDir);
 
-    let message = '';
-    try {
-      execFileSync('node', ['scripts/run-tsx.mjs', 'scripts/extract-intelligence-cases.ts'], {
-        cwd: path.resolve(testDir, '..', '..'),
-        env: {
-          ...process.env,
-          REQUIEM_INTELLIGENCE_STORE_DIR: workDir,
-        },
-        stdio: 'pipe',
-      });
-      throw new Error('expected extraction script to fail on malformed fixture');
-    } catch (error) {
-      const stderr = error instanceof Error && 'stderr' in error ? String((error as { stderr?: Buffer }).stderr ?? '') : '';
-      const combined = `${error instanceof Error ? error.message : String(error)}\n${stderr}`;
-      message = combined;
-    }
+    const message = (() => {
+      try {
+        execFileSync('node', ['scripts/run-tsx.mjs', 'scripts/extract-intelligence-cases.ts'], {
+          cwd: path.resolve(testDir, '..', '..'),
+          env: {
+            ...process.env,
+            REQUIEM_INTELLIGENCE_STORE_DIR: workDir,
+          },
+          stdio: 'pipe',
+        });
+        throw new Error('expected extraction script to fail on malformed fixture');
+      } catch (error) {
+        const stderr = error instanceof Error && 'stderr' in error ? String((error as { stderr?: Buffer }).stderr ?? '') : '';
+        return `${error instanceof Error ? error.message : String(error)}\n${stderr}`;
+      }
+    })();
 
     expect(message).toContain('Schema validation failed for');
     expect(message).toContain('economic_events.ndjson line 1');

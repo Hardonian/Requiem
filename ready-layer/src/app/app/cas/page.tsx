@@ -42,7 +42,14 @@ export default function CASPage() {
   }
 
   useEffect(() => {
-    void loadReport();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await loadReport();
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const failure = error ? classifyApiFailure({ status: error.status, code: error.code, message: error.message }) : null;

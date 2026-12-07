@@ -40,7 +40,14 @@ export default function ReplayPage() {
   }
 
   useEffect(() => {
-    void loadRuns();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await loadRuns();
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function verifyReplay() {

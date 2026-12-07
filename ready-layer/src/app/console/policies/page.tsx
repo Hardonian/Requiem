@@ -75,7 +75,14 @@ export default function ConsolePoliciesPage() {
   }, []);
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (active) await fetchData();
+    })();
+    return () => {
+      active = false;
+    };
   }, [fetchData]);
 
   const getDecisionColor = (result: string) => {
